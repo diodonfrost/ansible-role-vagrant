@@ -6,6 +6,15 @@
     state: present
   when: ansible_facts['os_family'] in _pkg_fuse
 
+# Vagrant embedded ruby requires libcrypt.so.1, no longer installed by default
+- name: RedHat | Install libcrypt compatibility library
+  ansible.builtin.package:
+    name: libxcrypt-compat
+    state: present
+  when:
+    - ansible_facts['os_family'] == "RedHat"
+    - ansible_facts['distribution_major_version'] | int >= 9
+
 - name: Linux | Find all versions of Vagrant
   ansible.builtin.uri:
     url: https://releases.hashicorp.com/vagrant/index.json

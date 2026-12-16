@@ -30,7 +30,7 @@ jobs:
           - alpine:latest
         vagrant_version:
           - latest
-          - 2.1.0
+          - 2.3.0
 
     steps:
       - name: Checkout repository
