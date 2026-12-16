@@ -1,3 +1,5 @@
 ---
 roles:
   - name: diodonfrost.update_package_manager_cache
+collections:
+  - name: community.general
