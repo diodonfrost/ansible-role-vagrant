@@ -9,6 +9,10 @@
     - name: Linux | Vagrant should be functionnal
       ansible.builtin.command: vagrant --version
       register: vagrant_result
+      changed_when: false
+      environment:
+        # Containers do not provide /dev/fuse to mount the AppImage
+        APPIMAGE_EXTRACT_AND_RUN: "1"
 
     - name: Linux | Verify vagrant is functionnal
       ansible.builtin.assert:
