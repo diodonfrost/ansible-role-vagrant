@@ -47,7 +47,7 @@
   ansible.builtin.get_url:
     url: "{{ vagrant_pkg_url }}"
     dest: "/tmp/vagrant_{{ _vagrant_version }}_linux_amd64.zip"
-    checksum: "{{ ('sha256:' + vagrant_checksum_url) if vagrant_checksum_verify else omit }}"
+    checksum: "{{ ('sha256:' + vagrant_checksum_url) if vagrant_checksum_verify | bool else omit }}"
     mode: '0644'
   check_mode: false
   when: _vagrant_version not in vagrant_installed_version.stdout | default('')

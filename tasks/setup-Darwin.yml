@@ -40,7 +40,7 @@
       ansible.builtin.get_url:
         url: "{{ vagrant_pkg_url }}"
         dest: "./tmp/vagrant_{{ _vagrant_version }}_darwin_amd64.dmg"
-        checksum: "{{ ('sha256:' + vagrant_checksum_url) if vagrant_checksum_verify else omit }}"
+        checksum: "{{ ('sha256:' + vagrant_checksum_url) if vagrant_checksum_verify | bool else omit }}"
         mode: '0644'
       check_mode: false
 
