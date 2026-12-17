@@ -1,22 +1,9 @@
 ---
 # vars file for Vagrant in Linux system
-_vagrant_pkg_url: "https://releases.hashicorp.com/vagrant/{{ _vagrant_version }}/vagrant_{{ _vagrant_version }}_linux_amd64.zip"
+_vagrant_pkg_url: "https://releases.hashicorp.com/vagrant/{{ _vagrant_version }}/{{ _vagrant_pkg_name[ansible_facts['os_family']] }}"
 
-_vagrant_path: /usr/bin/
-
-_pkg_fuse:
-  Alpine:
-    - fuse
-  Archlinux:
-    - fuse2
-  Debian:
-    - fuse
-    - libfuse2
-  Gentoo:
-    - sys-fs/fuse
-  RedHat:
-    - fuse
-    - fuse-libs
-  Suse:
-    - fuse
-    - libfuse2
+_vagrant_pkg_name:
+  Archlinux: "vagrant-{{ _vagrant_version }}-1-x86_64.pkg.tar.zst"
+  Debian: "vagrant_{{ _vagrant_version }}-1_amd64.deb"
+  RedHat: "vagrant-{{ _vagrant_version }}-1.x86_64.rpm"
+  Suse: "vagrant-{{ _vagrant_version }}-1.x86_64.rpm"

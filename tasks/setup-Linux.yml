@@ -1,20 +1,5 @@
 ---
 # tasks file for install Vagrant on Linux system
-- name: Linux | Install Fuse
-  ansible.builtin.package:
-    name: "{{ _pkg_fuse[ansible_facts['os_family']] }}"
-    state: present
-  when: ansible_facts['os_family'] in _pkg_fuse
-
-# Vagrant embedded ruby requires libcrypt.so.1, no longer installed by default
-- name: RedHat | Install libcrypt compatibility library
-  ansible.builtin.package:
-    name: libxcrypt-compat
-    state: present
-  when:
-    - ansible_facts['os_family'] == "RedHat"
-    - ansible_facts['distribution_major_version'] | int >= 9
-
 - name: Linux | Find all versions of Vagrant
   ansible.builtin.uri:
     url: https://releases.hashicorp.com/vagrant/index.json
@@ -33,30 +18,28 @@
     _vagrant_version: "{{ vagrant_version }}"
   when: vagrant_version != 'latest'
 
-# This task avoids downloading Vagrant every time
-- name: Linux | Check if Vagrant is present with the right version
-  ansible.builtin.command: vagrant --version
-  register: vagrant_installed_version
-  ignore_errors: true
-  changed_when: false
-  failed_when: false
-  check_mode: false
-  environment:
-    APPIMAGE_EXTRACT_AND_RUN: "1"
-
-- name: Linux | Download Vagrant archive
+- name: Linux | Download Vagrant package
   ansible.builtin.get_url:
     url: "{{ vagrant_pkg_url }}"
-    dest: "/tmp/vagrant_{{ _vagrant_version }}_linux_amd64.zip"
+    dest: "/tmp/{{ vagrant_pkg_url | basename }}"
     checksum: "{{ ('sha256:' + vagrant_checksum_url) if vagrant_checksum_verify | bool else omit }}"
     mode: '0644'
   check_mode: false
-  when: _vagrant_version not in vagrant_installed_version.stdout | default('')
 
-- name: Linux | Install Vagrant with Hashicorp binariy package
-  ansible.builtin.unarchive:
-    src: "/tmp/vagrant_{{ _vagrant_version }}_linux_amd64.zip"
-    dest: "{{ _vagrant_path }}"
-    mode: '0755'
-    remote_src: true
-  when: _vagrant_version not in vagrant_installed_version.stdout | default('')
+- name: Debian | Install Vagrant package
+  ansible.builtin.apt:
+    deb: "/tmp/{{ vagrant_pkg_url | basename }}"
+  when: ansible_facts['os_family'] == "Debian"
+
+- name: Linux | Install Vagrant rpm package
+  ansible.builtin.package:
+    name: "/tmp/{{ vagrant_pkg_url | basename }}"
+    disable_gpg_check: true
+    state: present
+  when: ansible_facts['os_family'] in ["RedHat", "Suse"]
+
+- name: Archlinux | Install Vagrant package
+  ansible.builtin.package:
+    name: "/tmp/{{ vagrant_pkg_url | basename }}"
+    state: present
+  when: ansible_facts['os_family'] == "Archlinux"
