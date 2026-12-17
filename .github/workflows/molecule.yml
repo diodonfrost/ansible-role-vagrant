@@ -27,7 +27,6 @@ jobs:
           - ubuntu:24.04
           - opensuse:16.0
           - archlinux:latest
-          - alpine:latest
         vagrant_version:
           - latest
           - 2.3.0

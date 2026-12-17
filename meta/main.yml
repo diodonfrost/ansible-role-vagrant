@@ -43,15 +43,6 @@ galaxy_info:
     - name: ArchLinux
       versions:
         - all
-    - name: Alpine
-      versions:
-        - all
-    - name: Gentoo
-      versions:
-        - all
-    - name: ClearLinux
-      versions:
-        - all
     - name: MacOSX
       versions:
         - "10.11"
