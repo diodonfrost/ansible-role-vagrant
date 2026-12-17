@@ -28,8 +28,8 @@
   failed_when: false
 
 - name: Darwin | Install Vagrant
-  ansible.builtin.block:
-
+  when: _vagrant_version not in vagrant_installed_version.stdout | default('')
+  block:
     - name: Darwin | Temporary directory
       ansible.builtin.file:
         path: ./tmp
@@ -52,5 +52,3 @@
 
     - name: Darwin | Unmount and remove temporary directory
       ansible.builtin.shell: "hdiutil detach ./tmp/vagrant_{{ _vagrant_version }}/ && rm -R ./tmp/"
-
-  when: _vagrant_version not in vagrant_installed_version.stdout | default('')
