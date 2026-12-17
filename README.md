@@ -7,7 +7,7 @@ This role provide a compliance for install vagrant on your target host.
 
 ## Requirements
 
-This role was developed using Ansible 2.5 Backwards compatibility is not guaranteed.
+This role requires ansible-core 2.19 or later.
 Use `ansible-galaxy install diodonfrost.vagrant` to install the role on your system.
 
 ## Role Variables
