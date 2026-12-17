@@ -40,6 +40,7 @@
   ignore_errors: true
   changed_when: false
   failed_when: false
+  check_mode: false
   environment:
     APPIMAGE_EXTRACT_AND_RUN: "1"
 
