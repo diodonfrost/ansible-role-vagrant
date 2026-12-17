@@ -1,3 +1,4 @@
+---
 skip_list:
-  - '301'
-  - '303'
+  - no-changed-when
+  - command-instead-of-module
