@@ -82,9 +82,6 @@ molecule test
 # Test ansible role with ubuntu 20.04
 image=ansible-ubuntu:20.04 molecule test
 
-# Test ansible role with alpine latest
-image=ansible-alpine:rolling molecule test
-
 # Create centos 8 instance
 molecule create
 
