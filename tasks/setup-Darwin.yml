@@ -30,27 +30,27 @@
 - name: Darwin | Install Vagrant
   ansible.builtin.block:
 
-  - name: Darwin | Temporary directory
-    ansible.builtin.file:
-      path: ./tmp
-      mode: '0755'
-      state: directory
+    - name: Darwin | Temporary directory
+      ansible.builtin.file:
+        path: ./tmp
+        mode: '0755'
+        state: directory
 
-  - name: Darwin | Download Vagrant
-    ansible.builtin.get_url:
-      url: "{{ vagrant_pkg_url }}"
-      dest: "./tmp/vagrant_{{ _vagrant_version }}_darwin_amd64.dmg"
-      checksum: "{{ ('sha256:' + vagrant_checksum_url) if vagrant_checksum_verify else omit }}"
-    check_mode: false
+    - name: Darwin | Download Vagrant
+      ansible.builtin.get_url:
+        url: "{{ vagrant_pkg_url }}"
+        dest: "./tmp/vagrant_{{ _vagrant_version }}_darwin_amd64.dmg"
+        checksum: "{{ ('sha256:' + vagrant_checksum_url) if vagrant_checksum_verify else omit }}"
+      check_mode: false
 
-  - name: Darwin | Mount dmg
-    ansible.builtin.command: "hdiutil attach ./tmp/vagrant_{{ _vagrant_version }}_x86_64.dmg -nobrowse -mountpoint ./tmp/vagrant-{{ _vagrant_version }}"
-    ignore_errors: true
+    - name: Darwin | Mount dmg
+      ansible.builtin.command: "hdiutil attach ./tmp/vagrant_{{ _vagrant_version }}_x86_64.dmg -nobrowse -mountpoint ./tmp/vagrant-{{ _vagrant_version }}"
+      ignore_errors: true
 
-  - name: Darwin | Install Vagrant
-    ansible.builtin.command: installer -pkg ./tmp/vagrant_{{ _vagrant_version }}/vagrant.pkg -target /
+    - name: Darwin | Install Vagrant
+      ansible.builtin.command: installer -pkg ./tmp/vagrant_{{ _vagrant_version }}/vagrant.pkg -target /
 
-  - name: Darwin | Unmount and remove temporary directory
-    ansible.builtin.shell: "hdiutil detach ./tmp/vagrant_{{ _vagrant_version }}/ && rm -R ./tmp/"
+    - name: Darwin | Unmount and remove temporary directory
+      ansible.builtin.shell: "hdiutil detach ./tmp/vagrant_{{ _vagrant_version }}/ && rm -R ./tmp/"
 
   when: _vagrant_version not in vagrant_installed_version.stdout | default('')
